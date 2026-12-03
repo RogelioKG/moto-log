@@ -1,0 +1,152 @@
+@import 'tailwindcss';
+
+/* Fonts are bundled (work offline): Inter with the Latin subset only; Chinese uses system fonts (Noto Sans TC when installed) */
+@import '@fontsource/inter/latin-400.css';
+@import '@fontsource/inter/latin-500.css';
+@import '@fontsource/inter/latin-600.css';
+@import '@fontsource/inter/latin-700.css';
+
+/*
+ * design tokens
+ * Semantic colours only; the default Tailwind palette is cleared, so one colour means one concept.
+ * - Data colours: only on that concept's values (KPIs, lists, previews, charts)
+ * - Status colour: danger only (errors, delete, abandon)
+ * - UI controls: neutral; the primary button is solid light, the selected state is a lighter surface
+ */
+@theme {
+  --color-*: initial;
+  --font-sans: 'Inter', 'Noto Sans TC', system-ui, sans-serif;
+
+  /* Surfaces and lines */
+  --color-canvas: #090d16;
+  --color-surface: #111827;
+  --color-selected: #1e293b;
+  --color-line: #1f2937;
+  --color-line-strong: #334155;
+
+  /* Text */
+  --color-fg: #eff2f6;
+  --color-fg-muted: #9ca5b1;
+  --color-fg-subtle: #78818c;
+
+  /* UI controls */
+  --color-action: #eff2f6;
+  --color-action-hover: #ffffff;
+  --color-on-action: #090d16;
+
+  /* Data concepts */
+  --color-distance: #63d6f1;
+  --color-time: #f4c26a;
+  --color-efficiency: #63d99b;
+  --color-fuel: #bca9f7;
+
+  /* Status */
+  --color-danger: #f57373;
+}
+
+/* Buttons: one shape, differing only in meaning */
+@layer components {
+  .btn {
+    @apply inline-flex items-center justify-center gap-2 rounded-xl font-semibold transition active:scale-[0.99] disabled:pointer-events-none disabled:opacity-50;
+  }
+  .btn-primary {
+    @apply bg-action font-bold text-on-action hover:bg-action-hover;
+  }
+  .btn-secondary {
+    @apply border border-line-strong text-fg hover:bg-selected;
+  }
+  .btn-danger {
+    @apply border border-danger/40 text-danger hover:bg-danger/10;
+  }
+  .btn-sm {
+    @apply h-7 rounded-lg px-2.5 text-sm font-medium;
+  }
+
+  /* Form fields: one shape and padding everywhere; the value colour comes from the data tone */
+  .field {
+    @apply w-full rounded-xl border border-line-strong bg-canvas px-3 py-2.5 text-base;
+  }
+  .field-label {
+    @apply text-sm font-medium text-fg-muted;
+  }
+}
+
+/* Height-limited scroll box: fades the edges while there is more content (--fade-top / --fade-bottom set by the component) */
+@utility scroll-fade {
+  mask-image: linear-gradient(
+    to bottom,
+    transparent 0,
+    #000 var(--fade-top, 0px),
+    #000 calc(100% - var(--fade-bottom, 0px)),
+    transparent 100%
+  );
+}
+
+/* Numbers: Inter tabular digits */
+@utility num {
+  font-family: var(--font-sans);
+  font-variant-numeric: tabular-nums;
+}
+
+@layer base {
+  html,
+  body {
+    background-color: var(--color-canvas);
+    color: var(--color-fg);
+    font-family: var(--font-sans);
+    overflow-x: hidden;
+  }
+
+  ::selection {
+    background-color: var(--color-selected);
+    color: var(--color-fg);
+  }
+
+  /* Restore Tailwind v3 defaults (placeholder colour, button cursor) */
+  input::placeholder,
+  textarea::placeholder {
+    color: var(--color-fg-subtle);
+  }
+  button:not(:disabled) {
+    cursor: pointer;
+  }
+
+  input,
+  select,
+  textarea {
+    caret-color: var(--color-fg);
+    color-scheme: dark;
+  }
+
+  input:focus,
+  select:focus,
+  textarea:focus {
+    outline: none;
+    border-color: var(--color-fg-muted) !important;
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--color-fg-muted);
+    outline-offset: 2px;
+  }
+  input:focus-visible,
+  select:focus-visible,
+  textarea:focus-visible {
+    outline: none;
+  }
+
+  ::-webkit-scrollbar {
+    width: 6px;
+    height: 6px;
+  }
+  ::-webkit-scrollbar-track {
+    background: transparent;
+  }
+  ::-webkit-scrollbar-thumb {
+    background: var(--color-line-strong);
+    border-radius: 9999px;
+  }
+  ::-webkit-scrollbar-thumb:hover {
+    background: var(--color-fg-subtle);
+  }
+}

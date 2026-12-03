@@ -1,0 +1,23 @@
+{
+  "$schema": "./node_modules/oxlint/configuration_schema.json",
+  "plugins": ["typescript", "unicorn", "oxc", "import", "vue"],
+  "env": {
+    "browser": true,
+    "es2024": true
+  },
+  "categories": {
+    "correctness": "error",
+    "suspicious": "error",
+    "perf": "error"
+  },
+  "rules": {
+    // Side-effect imports are only used for stylesheets
+    "import/no-unassigned-import": ["error", { "allow": ["**/*.css"] }],
+    // Store records are treated as immutable, so mapping to new objects is intended
+    "oxc/no-map-spread": "off",
+    // Arrays are copied before sorting; toSorted/toReversed are ES2023, outside the ES2022 lib and Vite's firefox114 target
+    "unicorn/no-array-sort": "off",
+    "unicorn/no-array-reverse": "off"
+  },
+  "ignorePatterns": ["dist", "dev-dist"]
+}
